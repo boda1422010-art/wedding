@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رعد ❤️ لين</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#2e1a3d;color:#fff;overflow-x:hidden;text-align:center}
+.envelope{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(180deg,#3b2150,#6a3d8a);position:relative;z-index:10;transition:.8s}
+.envelope.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.circle{width:160px;height:160px;border-radius:50%;background:#fff;color:#6a3d8a;font-size:70px;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 0 30px rgba(255,255,255,.6);animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.main{padding:30px 18px;max-width:600px;margin:auto}
+h1{font-family:'Amiri',serif;font-size:52px;line-height:1.2}
+h1 span{color:#f5c86e}
+.date-box{background:rgba(255,255,255,.12);border:1px solid #f5c86e;border-radius:20px;padding:20px;margin:25px 0}
+.count{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.count div{background:#fff;color:#3b2150;border-radius:15px;padding:12px 8px;min-width:70px}
+.count b{font-size:28px;display:block}
+.card{background:#fff;color:#333;border-radius:20px;padding:20px;margin:15px 0;text-align:right}
+.card h3{color:#6a3d8a;margin-bottom:10px}
+.card p{padding:7px 0;border-bottom:1px dashed #ddd}
+.btn{display:block;background:#f5c86e;color:#3b2150;font-weight:800;padding:15px;border-radius:50px;text-decoration:none;margin:20px 0;font-size:18px}
+.petal{position:fixed;top:-20px;font-size:20px;animation:fall linear infinite;z-index:1;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="envelope" id="env">
+  <div style="font-size:60px">💌</div>
+  <h2 style="font-family:'Amiri',serif;font-size:34px;margin:15px 0">دعوة زفاف</h2>
+  <p>رعد & لين</p>
+  <div class="circle" onclick="openInvite()">♥</div>
+  <p style="margin-top:20px">اضغط لفتح الدعوة</p>
+</div>
+
+<div class="main">
+  <p>بسم الله الرحمن الرحيم</p>
+  <p style="margin:15px 0">يشرفنا دعوتكم لحضور حفل زفاف</p>
+  <h1>رعد <span>❤️</span><br>لين</h1>
+  <p style="margin-top:10px">ليلة العمر .. بوجودكم تكتمل فرحتنا</p>
+
+  <div class="date-box">
+    <h2>الثلاثاء 17 نوفمبر 2027</h2>
+    <p>الساعة 9:00 مساءً</p>
+    <p>سموحه - قاعة العشاق</p>
+  </div>
+
+  <h3>باقي على فرحتنا</h3>
+  <div class="count">
+    <div><b id="d">0</b>يوم</div>
+    <div><b id="h">0</b>ساعة</div>
+    <div><b id="m">0</b>دقيقة</div>
+    <div><b id="s">0</b>ثانية</div>
+  </div>
+
+  <div class="card">
+    <h3>✨ برنامج الحفل</h3>
+    <p>🕖 7:00 - استقبال الضيوف</p>
+    <p>🕗 8:00 - دخول العروسين</p>
+    <p>🕘 9:00 - الزفة</p>
+    <p>🕙 10:00 - العشاء</p>
+  </div>
+
+  <div class="card">
+    <h3>📍 مكان الحفل</h3>
+    <p><b>سموحه - قاعة العشاق</b></p>
+    <p>الإسكندرية</p>
+  </div>
+
+  <a class="btn" href="https://wa.me/?text=أكيد%20هحضر%20فرح%20رعد%20ولين%20❤️" target="_blank">تأكيد الحضور عبر واتساب</a>
+  <p style="opacity:.7;font-size:13px">صُمم بحب .. رعد & لين</p>
+</div>
+
+<script>
+function openInvite(){document.getElementById('env').classList.add('hide');}
+let target = new Date("2027-11-17T21:00:00").getTime();
+setInterval(()=>{
+  let now = new Date().getTime(); let diff = target-now;
+  if(diff<0) diff=0;
+  document.getElementById('d').innerText = Math.floor(diff/(1000*60*60*24));
+  document.getElementById('h').innerText = Math.floor(diff%(1000*60*60*24)/(1000*60*60));
+  document.getElementById('m').innerText = Math.floor(diff%(1000*60*60)/(1000*60));
+  document.getElementById('s').innerText = Math.floor(diff%(1000*60)/(1000));
+},1000);
+for(let i=0;i<20;i++){let p=document.createElement('div');p.className='petal';p.innerText='🌸';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*5)+'s';p.style.opacity=.7;document.body.appendChild(p);}
+</script>
+</body>
+</html>
