@@ -4,89 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رعد ❤️ لين</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:#2e1a3d;color:#fff;overflow-x:hidden;text-align:center}
-.envelope{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(180deg,#3b2150,#6a3d8a);position:relative;z-index:10;transition:.8s}
+body{background:#2e1a3d;color:#fff;overflow-x:hidden}
+::-webkit-scrollbar{width:0}
+
+/* ===== بتلات ===== */
+.petal{position:fixed;top:-30px;z-index:1;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(115vh) rotate(380deg)}}
+
+/* ===== شاشة الظرف ===== */
+.envelope{height:100vh;width:100%;background:radial-gradient(circle at 50% 20%,#6a3d8a,#3b2150 60%,#2e1a3d);display:flex;flex-direction:column;justify-content:center;align-items:center;position:fixed;inset:0;z-index:100;transition:.9s}
 .envelope.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
-.circle{width:160px;height:160px;border-radius:50%;background:#fff;color:#6a3d8a;font-size:70px;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 0 30px rgba(255,255,255,.6);animation:pulse 1.5s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
-.main{padding:30px 18px;max-width:600px;margin:auto}
-h1{font-family:'Amiri',serif;font-size:52px;line-height:1.2}
-h1 span{color:#f5c86e}
-.date-box{background:rgba(255,255,255,.12);border:1px solid #f5c86e;border-radius:20px;padding:20px;margin:25px 0}
-.count{display:flex;justify-content:center;gap:10px;margin:20px 0}
-.count div{background:#fff;color:#3b2150;border-radius:15px;padding:12px 8px;min-width:70px}
-.count b{font-size:28px;display:block}
-.card{background:#fff;color:#333;border-radius:20px;padding:20px;margin:15px 0;text-align:right}
-.card h3{color:#6a3d8a;margin-bottom:10px}
-.card p{padding:7px 0;border-bottom:1px dashed #ddd}
-.btn{display:block;background:#f5c86e;color:#3b2150;font-weight:800;padding:15px;border-radius:50px;text-decoration:none;margin:20px 0;font-size:18px}
-.petal{position:fixed;top:-20px;font-size:20px;animation:fall linear infinite;z-index:1;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.env-flower{font-size:70px;filter:drop-shadow(0 0 20px rgba(255,255,255,.5))}
+.env-circle{width:175px;height:175px;border-radius:50%;background:#4a2b5a;border:1px solid rgba(255,255,255,.4);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 0 35px rgba(255,255,255,.35);animation:pulse 1.6s infinite;margin:18px 0}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+.env-circle b{font-family:'Cormorant Garamond',serif;font-size:38px;letter-spacing:2px;font-weight:700}
+.env-circle span{font-size:14px;letter-spacing:4px;margin-top:2px}
+.waves{font-size:22px;letter-spacing:6px;opacity:.8;color:#fff}
+.env-note{margin-top:22px;font-size:14px;opacity:.8}
+
+/* ===== الصفحة الرئيسية ===== */
+.page{max-width:480px;margin:auto;position:relative;z-index:2;padding-bottom:110px}
+.hero{padding:35px 18px 10px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.22),transparent 60%)}
+.hero .wreath{font-size:32px;line-height:1}
+.hero h2{font-family:'Amiri',serif;font-size:26px;font-weight:400;margin:8px 0 2px}
+.hero .big-letter{font-family:'Amiri',serif;font-size:115px;line-height:1;color:#fff;text-shadow:0 0 25px rgba(255,255,255,.4);margin:5px 0}
+.hero .names{font-family:'Amiri',serif;font-size:30px}
+.date-row{display:flex;justify-content:space-between;align-items:center;padding:0 18px;margin:12px 0}
+.date-row div{font-size:14px;line-height:1.6}
+.date-row b{font-size:18px}
+.wave-line{text-align:center;font-size:26px;opacity:.7;letter-spacing:4px}
+.flower-strip{text-align:center;font-size:28px;margin:10px 0}
+
+/* ===== الكروت ===== */
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:24px;padding:22px 18px;margin:16px 14px;text-align:center;animation:up .7s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.card h3{font-size:20px;margin-bottom:12px;color:#f5c86e}
+.ayah{font-family:'Amiri',serif;font-size:21px;line-height:2}
+.small{font-size:13px;opacity:.85;line-height:1.8}
+
+/* تقويم */
+.calendar-box{background:rgba(255,255,255,.92);color:#3b2150;border-radius:24px;padding:18px;margin:16px 14px;text-align:center}
+.calendar-box .mon{font-size:15px;letter-spacing:3px}
+.calendar-box .day-num{font-size:88px;font-weight:800;line-height:1;font-family:'Cormorant Garamond',serif}
+.calendar-box .year{font-size:18px;margin-top:4px}
+.save-btn{display:inline-block;margin-top:12px;background:#6a3d8a;color:#fff;padding:10px 22px;border-radius:50px;font-size:14px}
+
+/* عد تنازلي */
+.count{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.count div{background:rgba(255,255,255,.95);color:#3b2150;border-radius:16px;min-width:68px;padding:12px 6px}
+.count b{display:block;font-size:28px;line-height:1}
+.count span{font-size:12px}
+
+/* برنامج */
+.timeline{text-align:right;position:relative;padding-right:18px}
+.timeline:before{content:"";position:absolute;right:5px;top:10px;bottom:10px;border-right:2px dashed rgba(255,255,255,.5)}
+.timeline p{position:relative;padding:10px 12px 10px 0;border-bottom:1px dashed rgba(255,255,255,.25);font-size:15px}
+.timeline p:before{content:"●";position:absolute;right:-18px;top:12px;color:#f5c86e;font-size:12px}
+
+/* تفاصيل */
+.detail-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.detail-row div{background:#fff;color:#3b2150;border-radius:14px;padding:12px 10px;flex:1;min-width:90px;font-size:13px;font-weight:700}
+.detail-row span{font-size:22px;display:block;margin-bottom:4px}
+
+/* صورة قاعة */
+.hall{margin:16px 14px;border-radius:24px;overflow:hidden;background:#5a1030;position:relative;height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hall:before,.hall:after{content:"";position:absolute;top:0;bottom:0;width:28px;background:#7a122e}
+.hall:before{right:0}.hall:after{left:0}
+.hall b{font-family:'Cormorant Garamond',serif;font-size:42px;color:#f5c86e;letter-spacing:3px}
+.hall p{font-size:14px;margin-top:6px}
+
+/* فورم */
+input{width:100%;padding:13px;border-radius:14px;border:none;outline:none;margin:7px 0;font-size:15px;text-align:center}
+.confirm-btn{width:100%;background:#f5c86e;color:#3b2150;border:none;padding:15px;border-radius:50px;font-weight:800;font-size:17px;margin-top:10px;cursor:pointer}
+.stars{font-size:22px;letter-spacing:4px;color:#f5c86e;margin:10px 0}
+.footer{text-align:center;padding:20px 0 10px;opacity:.9}
+.footer b{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:2px}
+
+/* شريط تحت ثابت */
+.bottom-bar{position:fixed;bottom:0;right:0;left:0;max-width:480px;margin:auto;background:rgba(46,26,61,.95);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-around;align-items:center;padding:12px 10px 18px;z-index:50}
+.bottom-bar span{font-size:24px}
+.bottom-bar .center{width:58px;height:58px;background:#f5c86e;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:28px;margin-top:-28px;box-shadow:0 5px 15px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
 
+<!-- بتلات هتتولد بالجافاسكربت -->
+
+<!-- ===== الظرف ===== -->
 <div class="envelope" id="env">
-  <div style="font-size:60px">💌</div>
-  <h2 style="font-family:'Amiri',serif;font-size:34px;margin:15px 0">دعوة زفاف</h2>
-  <p>رعد & لين</p>
-  <div class="circle" onclick="openInvite()">♥</div>
-  <p style="margin-top:20px">اضغط لفتح الدعوة</p>
+  <div class="env-flower">🌸</div>
+  <div class="env-circle" onclick="openInvite()">
+    <b>R & L</b>
+    <span>OPEN</span>
+  </div>
+  <div class="waves">〰 〰 〰</div>
+  <div class="env-note">اضغط لفتح الدعوة 💌</div>
 </div>
 
-<div class="main">
-  <p>بسم الله الرحمن الرحيم</p>
-  <p style="margin:15px 0">يشرفنا دعوتكم لحضور حفل زفاف</p>
-  <h1>رعد <span>❤️</span><br>لين</h1>
-  <p style="margin-top:10px">ليلة العمر .. بوجودكم تكتمل فرحتنا</p>
+<!-- ===== الصفحة ===== -->
+<div class="page">
 
-  <div class="date-box">
-    <h2>الثلاثاء 17 نوفمبر 2027</h2>
-    <p>الساعة 9:00 مساءً</p>
-    <p>سموحه - قاعة العشاق</p>
+  <div class="hero">
+    <div class="wreath">🌸 🤍 🌸<br>🌷 &nbsp; 🌷</div>
+    <h2>دعوة زفاف</h2>
+    <div class="big-letter">ر</div>
+    <div class="names">رعد & لين</div>
+    <p class="small">ليلة العمر .. بوجودكم تكتمل فرحتنا</p>
+
+    <div class="date-row">
+      <div>📅<br><b>الثلاثاء</b><br>2027.11.17</div>
+      <div>🕘<br><b>مساء</b><br>9:00</div>
+    </div>
+
+    <div class="wave-line">〰 〰 〰 〰 〰</div>
+    <div class="flower-strip">🌸🌸🌸🌸🌸🌸🌸🌸</div>
   </div>
 
-  <h3>باقي على فرحتنا</h3>
-  <div class="count">
-    <div><b id="d">0</b>يوم</div>
-    <div><b id="h">0</b>ساعة</div>
-    <div><b id="m">0</b>دقيقة</div>
-    <div><b id="s">0</b>ثانية</div>
-  </div>
-
+  <!-- آية -->
   <div class="card">
-    <h3>✨ برنامج الحفل</h3>
-    <p>🕖 7:00 - استقبال الضيوف</p>
-    <p>🕗 8:00 - دخول العروسين</p>
-    <p>🕘 9:00 - الزفة</p>
-    <p>🕙 10:00 - العشاء</p>
+    <div class="ayah">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+    <div style="margin-top:12px;font-family:'Amiri',serif;font-size:26px">رعد & لين</div>
+    <p class="small">تشرفنا بدعوتكم لحضور حفل زفافنا<br>بمشاركتكم تكتمل فرحتنا .. دعوتكم أسعدتنا</p>
   </div>
 
+  <!-- المكان -->
   <div class="card">
-    <h3>📍 مكان الحفل</h3>
-    <p><b>سموحه - قاعة العشاق</b></p>
-    <p>الإسكندرية</p>
+    <h3>📍 الموقع</h3>
+    <p style="font-size:18px;font-weight:800">سموحه - قاعة العشاق</p>
+    <p class="small">الإسكندرية - سموحه<br>قاعة العشاق للمناسبات</p>
+    <a href="https://maps.google.com/?q=سموحه+الاسكندرية" target="_blank" style="display:inline-block;margin-top:10px;background:#fff;color:#3b2150;padding:10px 20px;border-radius:50px;text-decoration:none;font-weight:700;font-size:14px">📍 افتح الموقع</a>
   </div>
 
-  <a class="btn" href="https://wa.me/?text=أكيد%20هحضر%20فرح%20رعد%20ولين%20❤️" target="_blank">تأكيد الحضور عبر واتساب</a>
-  <p style="opacity:.7;font-size:13px">صُمم بحب .. رعد & لين</p>
+  <!-- تقويم -->
+  <div class="calendar-box">
+    <div class="mon">NOVEMBER</div>
+    <div class="day-num">17</div>
+    <div class="year">2027 &nbsp; | &nbsp; PM 9:00</div>
+    <div class="save-btn">📅 حفظ الموعد</div>
+  </div>
+
+  <!-- عد تنازلي -->
+  <div class="card">
+    <h3>⏳ العد التنازلي</h3>
+    <div class="count">
+      <div><b id="d">0</b><span>يوم</span></div>
+      <div><b id="h">0</b><span>ساعة</span></div>
+      <div><b id="m">0</b><span>دقيقة</span></div>
+      <div><b id="s">0</b><span>ثانية</span></div>
+    </div>
+  </div>
+
+  <!-- برنامج -->
+  <div class="card">
+    <h3>✨ برنامج المناسبة</h3>
+    <div class="timeline">
+      <p><b>7:00 PM</b> - استقبال الضيوف</p>
+      <p><b>8:00 PM</b> - دخول العروسين</p>
+      <p><b>9:00 PM</b> - الزفة</p>
+      <p><b>10:00 PM</b> - العشاء</p>
+    </div>
+  </div>
+
+  <!-- تفاصيل -->
+  <div class="card">
+    <h3>📋 تفاصيل الحفل</h3>
+    <div class="detail-row">
+      <div><span>📵</span>ممنوع التصوير</div>
+      <div><span>👶</span>ممنوع اصطحاب الأطفال</div>
+      <div><span>💌</span>الدعوة خاصة</div>
+    </div>
+    <div class="flower-strip">🌸🌸🌸</div>
+  </div>
+
+  <!-- صورة -->
+  <div class="card" style="padding:16px">
+    <p style="font-size:17px">حضوركم يسعدنا ويشرفنا ❤️</p>
+    <div class="hall">
+      <b>R & L</b>
+      <p>🌹 قاعة العشاق - سموحه 🌹</p>
+    </div>
+  </div>
+
+  <!-- تأكيد -->
+  <div class="card">
+    <h3>تأكيد الحضور</h3>
+    <p>عدد الحضور &nbsp; <b style="font-size:22px">11</b> &nbsp; شخص</p>
+    <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+    <input type="text" placeholder="اسمك الكريم">
+    <input type="number" placeholder="عدد الأشخاص">
+    <input type="tel" placeholder="رقم التليفون">
+    <button class="confirm-btn" onclick="alert('تم تأكيد حضورك ❤️ شكرا ليك')">تأكيد الحضور</button>
+  </div>
+
+  <div class="footer">
+    <b>R & L</b><br>
+    <span>17.11.2027</span><br>
+    <span style="font-size:12px;opacity:.6">Made by Raad & Leen 💌</span>
+  </div>
+
+</div>
+
+<!-- شريط ثابت -->
+<div class="bottom-bar">
+  <span>❤️</span>
+  <span>📍</span>
+  <span class="center">📷</span>
+  <span>🎵</span>
+  <span>📞</span>
 </div>
 
 <script>
 function openInvite(){document.getElementById('env').classList.add('hide');}
 let target = new Date("2027-11-17T21:00:00").getTime();
 setInterval(()=>{
-  let now = new Date().getTime(); let diff = target-now;
-  if(diff<0) diff=0;
-  document.getElementById('d').innerText = Math.floor(diff/(1000*60*60*24));
-  document.getElementById('h').innerText = Math.floor(diff%(1000*60*60*24)/(1000*60*60));
-  document.getElementById('m').innerText = Math.floor(diff%(1000*60*60)/(1000*60));
-  document.getElementById('s').innerText = Math.floor(diff%(1000*60)/(1000));
+  let now=new Date().getTime();let diff=target-now;if(diff<0)diff=0;
+  document.getElementById('d').innerText=Math.floor(diff/(1000*60*60*24));
+  document.getElementById('h').innerText=Math.floor(diff%(1000*60*60*24)/(1000*60*60));
+  document.getElementById('m').innerText=Math.floor(diff%(1000*60*60)/(1000*60));
+  document.getElementById('s').innerText=Math.floor(diff%(1000*60)/(1000));
 },1000);
-for(let i=0;i<20;i++){let p=document.createElement('div');p.className='petal';p.innerText='🌸';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*5)+'s';p.style.opacity=.7;document.body.appendChild(p);}
+// بتلات
+let flowers=['🌸','🤍','🌷','✨'];
+for(let i=0;i<28;i++){let p=document.createElement('div');p.className='petal';p.innerText=flowers[i%flowers.length];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*14)+'px';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.animationDelay=(Math.random()*5)+'s';document.body.appendChild(p);}
 </script>
 </body>
 </html>
